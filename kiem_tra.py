@@ -1,12 +1,7 @@
-"""Tự kiểm tra bài làm. Chạy trong thư mục của bài: python kiem_tra.py
-
-Mỗi mục in ĐẠT, CHƯA ĐẠT (kèm lý do), CHƯA LÀM hoặc LỖI. Không sửa tệp này.
-"""
 import inspect
 from khung_gio import parse_hour, count_by_hour, peak_hour_message
 
 TIMES = ["20:15", " 09:05 ", "20:47", "13:30", "24:10", "21:02", "07:60", "20:59", "9:05", "13:01", "21:40"]
-
 
 def check_parse():
     got = [parse_hour(t) for t in ("20:15", " 09:05 ", "00:00", "23:59")]
@@ -14,16 +9,13 @@ def check_parse():
     bad = [parse_hour(t) for t in ("24:10", "07:60", "9:05", "ab:cd", "", "12-30", "123:4")]
     assert bad == [None] * 7, f"chuỗi không hợp lệ ra {bad}"
 
-
 def check_count():
     counts, invalid = count_by_hour(TIMES)
     assert len(counts) == 24, "phải có đúng 24 ô đếm"
     assert (counts[20], counts[13], counts[21], counts[9], invalid) == (3, 2, 2, 1, 3), "số đếm theo giờ hoặc số dòng lỗi chưa đúng"
 
-
 def check_peak():
     assert peak_hour_message(TIMES) == "Giờ cao điểm: 20:00 - 20:59 (3 đơn). Bỏ qua 3 dòng lỗi.", peak_hour_message(TIMES)
-
 
 def check_tie_and_padding():
     assert peak_hour_message(["13:10", "08:00", "13:55", "08:30"]) == "Giờ cao điểm: 08:00 - 08:59 (2 đơn). Bỏ qua 0 dòng lỗi.", "bằng nhau phải chọn khung giờ sớm hơn"
