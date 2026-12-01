@@ -1,9 +1,4 @@
-"""Tìm khung giờ cao điểm đặt hàng của gian hàng trên Shopee."""
-
-
 def parse_hour(text):
-    """Trả về giờ (số nguyên 0..23) của chuỗi thời điểm dạng "HH:MM", hoặc None nếu chuỗi không hợp lệ (xem đề, mục 2.1)."""
-    # Bỏ qua khoảng trắng bằng hai chỉ số để tránh sao chép cả dòng.
     start = 0
     end = len(text)
     while start < end and text[start].isspace():
@@ -27,8 +22,6 @@ def parse_hour(text):
 
 
 def count_by_hour(times):
-    """Trả về (list 24 số đếm đơn theo giờ, số dòng không hợp lệ) (xem đề, mục 2.2)."""
-    # Duyệt dữ liệu một lần và chỉ giữ 24 ô đếm, bất kể số đơn.
     counts = [0] * 24
     invalid_count = 0
     for text in times:
@@ -41,10 +34,8 @@ def count_by_hour(times):
 
 
 def peak_hour_message(times):
-    """Trả về thông báo khung giờ cao điểm (xem đề, mục 2.3)."""
     counts, invalid_count = count_by_hour(times)
     peak_hour = 0
-    # Quét 24 ô từ giờ sớm đến muộn. Khi bằng nhau, giữ giờ đã chọn.
     for hour in range(1, len(counts)):
         if counts[hour] > counts[peak_hour]:
             peak_hour = hour
@@ -57,8 +48,6 @@ def peak_hour_message(times):
         f"Giờ cao điểm: {peak_hour:02d}:00 - {peak_hour:02d}:59 "
         f"({peak_count} đơn). {invalid_message}"
     )
-
-
 if __name__ == "__main__":
     times = ["20:15", " 09:05 ", "20:47", "13:30", "24:10", "21:02", "07:60", "20:59", "9:05", "13:01", "21:40"]
     print("parse_hour(\" 09:05 \"):", parse_hour(" 09:05 "), "| parse_hour(\"24:10\"):", parse_hour("24:10"))
